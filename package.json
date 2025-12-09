@@ -1,0 +1,101 @@
+{
+  "name": "include-navigator",
+  "displayName": "Include Navigator",
+  "description": "Показывает дерево #include для C/C++ проекта, быстрый переход и подсветка отсутствующих заголовков.",
+  "version": "0.1.0",
+  "publisher": "your-id-or-name",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:includeNavigator.scan",
+    "onView:includeNavigator.view"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "includeNavigator.scan",
+        "title": "Include Navigator: Scan Includes"
+      },
+      {
+        "command": "includeNavigator.refresh",
+        "title": "Include Navigator: Refresh"
+      },
+      {
+        "command": "includeNavigator.showReverse",
+        "title": "Include Navigator: Show Reverse Includes (active file)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "includeNavigator.view",
+          "name": "Include Navigator"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "Include Navigator",
+      "properties": {
+        "includeNavigator.fileGlobs": {
+          "type": "array",
+          "default": [
+            "**/*.{c,cpp,cc,cxx,h,hpp}"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Маски файлов для сканирования."
+        },
+        "includeNavigator.excludeGlobs": {
+          "type": "array",
+          "default": [
+            "**/.git/**",
+            "**/build/**",
+            "**/out/**",
+            "**/.vscode/**"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Маски исключения."
+        },
+        "includeNavigator.includeDirs": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Дополнительные include-директории (например, /usr/include, C:\\\\mingw\\\\include)."
+        },
+        "includeNavigator.followSymlinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Следовать за симлинками при поиске файлов."
+        },
+        "includeNavigator.maxFiles": {
+          "type": "number",
+          "default": 5000,
+          "description": "Лимит количества файлов для обхода (защита от огромных проектов)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0",
+    "minimatch": "^9.0.3"
+  }
+}
